@@ -154,8 +154,8 @@
         <p class="eyebrow">Acetate · Android</p>
         <h1 data-lang="en">Privacy Policy</h1>
         <h1 data-lang="ru" hidden>Политика конфиденциальности</h1>
-        <p class="meta" data-lang="en">Last updated: December 18, 2026 · Package: <code>com.gmail.dosofredriver.acetate</code></p>
-        <p class="meta" data-lang="ru" hidden>Обновлено: 18 декабря 2026 · Пакет: <code>com.gmail.dosofredriver.acetate</code></p>
+        <p class="meta" data-lang="en">Last updated: December 22, 2026 · Package: <code>com.gmail.dosofredriver.acetate</code></p>
+        <p class="meta" data-lang="ru" hidden>Обновлено: 22 декабря 2026 · Пакет: <code>com.gmail.dosofredriver.acetate</code></p>
       </div>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" id="btn-en" aria-pressed="true">EN</button>
@@ -165,30 +165,36 @@
 
     <article data-lang="en">
       <div class="summary">
-        <p><strong>Acetate</strong> is an offline songwriting application. Your privacy is respected by design: the app does not collect, transmit, sell, or share any personal data.</p>
+        <p>Acetate is an offline songwriting application. The developer receives no personal data from the app. You control what you export or share.</p>
       </div>
 
       <h2>Data Stored on Your Device</h2>
       <p>All content you create or import—including lyrics, alternative lines, version history, cover images, instrumentals, vocal recordings, mixes, and voice ideas—is stored locally on your device inside the app's private storage.</p>
       <ul>
-        <li><strong>No accounts or cloud backend:</strong> Acetate works entirely offline and does not connect to any remote server.</li>
+        <li><strong>No accounts or cloud backend:</strong> The app works entirely offline and does not connect to any remote server.</li>
         <li><strong>No analytics or advertising:</strong> The app contains no ads, no third-party analytics SDKs, and no tracking tools.</li>
-        <li><strong>System backup:</strong> Lyrics, metadata, and cover images may be included in Android's standard Auto Backup if enabled on your device. Large audio files are excluded from cloud backup and are only copied during direct device-to-device transfer.</li>
+        <li><strong>Local audio-sync diagnostic log:</strong> To help troubleshoot headphone and Bluetooth overdub timing, the app maintains a rolling local diagnostic log in private app storage (<code>files/diagnostics/sync.jsonl</code>, capped at recent sessions). It records technical audio-clock and output-route metrics (device model, Android SDK version, output route type and name (for example, the name of your headphones), sample rate, buffer size, and hardware clock offsets) and contains <strong>no lyrics, no song titles, and no recorded audio</strong>. This diagnostic file is never sent anywhere automatically and is excluded from both cloud backup and device-to-device transfer.</li>
+        <li><strong>System backup</strong> can include the database with lyrics, ideas, history and metadata if you enable Android backup. Cloud backup excludes recordings, mixes, instrumentals, voice memo files, covers, and emergency draft files. Direct Android 12+ device transfer can include these files. Availability depends on Android and your device settings.</li>
       </ul>
 
       <h2>Permissions Used</h2>
       <ul>
-        <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Used solely while Acetate is open on screen and you explicitly start recording a vocal take, a voice idea, or run audio latency calibration. Audio is saved only to your device and is never uploaded anywhere.</li>
+        <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Used solely while the app is open on screen and you explicitly start recording a vocal take, a voice idea, or run audio latency calibration. Audio is saved only to your device and is never uploaded anywhere.</li>
+        <li>Android also lists <code>VIBRATE</code> for haptic feedback, <code>MODIFY_AUDIO_SETTINGS</code> for local audio handling and an app-specific receiver permission. Only microphone access requires a permission prompt.</li>
       </ul>
 
-      <h2>Exporting Files</h2>
-      <p>When you choose to export a mix (<code>.m4a</code>) or synced lyrics (<code>.lrc</code>), Acetate writes the file only to the destination you select via Android's system file picker.</p>
+      <h2>Exporting and sharing files</h2>
+      <p>When you choose to export a mix or vocal take (<code>.mp3</code>), synced lyrics (<code>.lrc</code>), or the local audio-sync diagnostic log (<code>acetate-sync-log.jsonl</code> from the Audio Calibration screen), the app writes the file only to the destination you explicitly select via Android's system file picker.</p>
+      <p>When you tap Share, Android's share sheet lets you select the recipient. The app passes text or a temporary read grant for a cached audio copy using <code>ACTION_SEND</code>. On subsequent audio shares, it removes copies older than 24 hours and keeps up to eight recent items. You can clear the cache sooner in Android settings. The receiving app controls any copy it saves.</p>
 
-      <h2>Children's Privacy</h2>
-      <p>Acetate does not collect personal data from anyone, including children.</p>
+      <h2>Retention and deletion</h2>
+      <p>Your work stays on the device until deleted, subject to automatic history pruning. To remove all local app data, use Android Settings → Apps → Acetate → Storage → Clear storage, or uninstall Acetate. Delete exported files, copies in other apps and Android backups separately. Restoring a backup may restore earlier data.</p>
 
-      <h2>Changes to This Policy</h2>
-      <p>If future versions of Acetate introduce optional online features (such as accounts or cloud sync), this privacy policy will be updated before those features are released, with a new effective date shown at the top of this page.</p>
+      <h2>Children's privacy</h2>
+      <p>The app sends no personal data from anyone, including children, to the developer.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If a future version adds optional online features, such as accounts or cloud sync, this policy will be updated before that version is released, with a new date at the top.</p>
 
       <h2>Contact</h2>
       <p>If you have questions about this privacy policy, please contact the developer at <a href="mailto:acetate-dev@proton.me">acetate-dev@proton.me</a>.</p>
@@ -196,33 +202,39 @@
 
     <article data-lang="ru" hidden>
       <div class="summary">
-        <p><strong>Acetate</strong> — офлайн-приложение для авторов песен. Приложение не собирает, не передаёт, не продаёт и не делится никакими персональными данными.</p>
+        <p>Acetate — офлайн-приложение для авторов песен. Разработчик не получает из приложения никаких персональных данных. Что экспортировать и чем делиться, решаете вы.</p>
       </div>
 
       <h2>Данные на вашем устройстве</h2>
-      <p>Весь контент, который вы создаёте или импортируете — тексты песен, варианты строк, история версий, обложки, минусовки, вокальные дубли, миксы и голосовые идеи — хранится локально в защищённом хранилище приложения на вашем устройстве.</p>
+      <p>Всё, что вы создаёте или импортируете (тексты, варианты строк, история версий, обложки, минусовки, вокальные дубли, миксы и голосовые идеи), хранится на устройстве в закрытом хранилище приложения.</p>
       <ul>
-        <li><strong>Без аккаунтов и облачных серверов:</strong> Acetate работает полностью офлайн и не обращается к удалённым серверам.</li>
+        <li><strong>Без аккаунтов и облачных серверов:</strong> приложение работает офлайн и не обращается к удалённым серверам.</li>
         <li><strong>Без аналитики и рекламы:</strong> в приложении нет рекламы, сторонних аналитических SDK и трекеров.</li>
-        <li><strong>Системное резервное копирование:</strong> тексты, метаданные и обложки могут попадать в стандартный Android Auto Backup, если он включён на устройстве. Крупные аудиофайлы исключены из облачного бэкапа и переносятся только при прямом переносе с устройства на устройство.</li>
+        <li><strong>Локальный журнал синхронизации звука:</strong> помогает разбираться с задержкой наушников и Bluetooth при записи. Он хранится в закрытом хранилище (<code>files/diagnostics/sync.jsonl</code>) и содержит только последние сеансы. В него попадают технические данные: модель устройства, версия Android SDK, тип и название аудиовыхода (например, имя ваших наушников), частота дискретизации, размер буфера и смещения аудиочасов. В журнале <strong>нет текстов, названий песен и записей звука</strong>. Он никуда не отправляется автоматически и исключён из резервного копирования и переноса между устройствами.</li>
+        <li><strong>Системное резервное копирование:</strong> если вы включили его в Android, в копию может попасть база с текстами, идеями, историей и метаданными. Дубли, миксы, минусовки, голосовые идеи, обложки и аварийные черновики в облачную копию не входят. При прямом переносе на другое устройство с Android 12 и новее эти файлы могут копироваться. Возможности зависят от Android и настроек устройства.</li>
       </ul>
 
       <h2>Используемые разрешения</h2>
       <ul>
-        <li><strong>Микрофон (<code>RECORD_AUDIO</code>):</strong> используется только при открытом приложении, когда вы сами запускаете запись вокального дубля, голосовой идеи или калибровку задержки. Аудио сохраняется исключительно на вашем устройстве и никуда не отправляется.</li>
+        <li><strong>Микрофон (<code>RECORD_AUDIO</code>):</strong> используется, только пока приложение открыто на экране и вы сами запустили запись дубля, голосовой идеи или калибровку задержки. Звук сохраняется только на устройстве и никуда не загружается.</li>
+        <li>Android также показывает <code>VIBRATE</code> для виброотклика, <code>MODIFY_AUDIO_SETTINGS</code> для работы со звуком и внутреннее разрешение приёмника событий. Отдельный запрос появляется только для микрофона.</li>
       </ul>
 
-      <h2>Экспорт файлов</h2>
-      <p>При экспорте микса (<code>.m4a</code>) или синхронизированного текста (<code>.lrc</code>) Acetate записывает файл только в папку, выбранную вами через системный проводник Android.</p>
+      <h2>Экспорт и отправка файлов</h2>
+      <p>Когда вы экспортируете микс или дубль (<code>.mp3</code>), синхронизированный текст (<code>.lrc</code>) или журнал синхронизации (<code>acetate-sync-log.jsonl</code> с экрана калибровки), приложение записывает файл только туда, куда вы укажете в системном окне выбора файлов.</p>
+      <p>Когда вы нажимаете «Поделиться», получателя вы выбираете в системном меню. Приложение передаёт текст или временный доступ на чтение копии аудио. При следующей отправке аудио оно удаляет копии старше 24 часов и оставляет не больше восьми последних. Очистить кэш раньше можно в настройках Android. Копиями у получателя управляет выбранное вами приложение.</p>
+
+      <h2>Хранение и удаление</h2>
+      <p>Материалы хранятся на устройстве, пока вы их не удалите; старые автосохранения истории постепенно прореживаются. Чтобы удалить все данные, откройте «Настройки Android → Приложения → Acetate → Хранилище → Очистить хранилище» или удалите приложение. Экспортированные файлы, копии в других приложениях и резервные копии Android удаляются отдельно. Восстановление из резервной копии может вернуть прежние данные.</p>
 
       <h2>Конфиденциальность детей</h2>
-      <p>Acetate не собирает персональные данные ни у каких пользователей, включая детей.</p>
+      <p>Приложение не отправляет разработчику персональные данные ни взрослых, ни детей.</p>
 
       <h2>Изменения политики</h2>
-      <p>Если в будущих версиях Acetate появятся опциональные онлайн-функции (например, аккаунты или облачная синхронизация), эта политика будет обновлена до их выхода с указанием новой даты в верхней части страницы.</p>
+      <p>Если в будущей версии появятся необязательные онлайн-функции, например аккаунты или облачная синхронизация, эта политика обновится до выхода такой версии, с новой датой вверху страницы.</p>
 
       <h2>Контакты</h2>
-      <p>По вопросам, связанным с политикой конфиденциальности, свяжитесь с разработчиком по адресу <a href="mailto:acetate-dev@proton.me">acetate-dev@proton.me</a>.</p>
+      <p>По вопросам об этой политике пишите разработчику: <a href="mailto:acetate-dev@proton.me">acetate-dev@proton.me</a>.</p>
     </article>
 
     <footer>
