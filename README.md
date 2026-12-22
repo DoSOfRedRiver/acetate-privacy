@@ -1,5 +1,6 @@
-# Acetate — Privacy Policy
+# Acetate — Privacy Policy & Open-Source Downloads
 
-Public GitHub Pages site hosting the Privacy Policy for **Acetate** (`com.gmail.dosofredriver.acetate`).
+Public GitHub Pages site for **Acetate** (`com.gmail.dosofredriver.acetate`).
 
-- Live URL: https://dosofredriver.github.io/acetate-privacy/
+- Privacy Policy: https://dosofredriver.github.io/acetate-privacy/
+- LAME 3.100 corresponding source & build bundle (LGPL-2.1): https://dosofredriver.github.io/acetate-privacy/acetate-lame-3.100.tar.gz
